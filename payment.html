@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán - Shop SINH VIÊN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease-out; }
+        .animate-pulse-glow { animation: pulse-glow 2s infinite; }
+        .animate-bounce { animation: bounce 0.6s ease-in-out infinite; }
+        
+        .header-gradient { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
+        .btn-gradient { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); transition: all 0.3s ease; }
+        .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3); }
+        
+        body::-webkit-scrollbar { width: 8px; }
+        body::-webkit-scrollbar-track { background: #f1f1f1; }
+        body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        body::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-green-50 font-sans antialiased text-gray-800">
+
+    <header class="header-gradient shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="muaban.html" class="text-3xl font-bold text-white drop-shadow-lg hover:text-green-100 transition">🛍️ Shop SINH VIÊN</a>
+            <nav class="hidden md:flex space-x-6">
+                <a href="muaban.html" class="text-white hover:text-green-100 transition font-medium">← Quay Lại</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Progress Steps -->
+        <div class="mb-12 animate-fade-in-up">
+            <div class="flex items-center justify-between">
+                <div class="flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-green-600 text-white flex items-center justify-center font-bold">1</div>
+                    <p class="mt-2 text-sm font-semibold text-green-600">Giỏ hàng</p>
+                </div>
+                <div class="flex-1 h-1 bg-green-300 mx-2"></div>
+                <div class="flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-green-600 text-white flex items-center justify-center font-bold">2</div>
+                    <p class="mt-2 text-sm font-semibold text-green-600">Thanh toán</p>
+                </div>
+                <div class="flex-1 h-1 bg-gray-300 mx-2"></div>
+                <div class="flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold">3</div>
+                    <p class="mt-2 text-sm font-semibold text-gray-600">Xác nhận</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Section -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Payment Form -->
+            <div class="md:col-span-2 animate-fade-in-up">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">💳 Thông Tin Thanh Toán</h2>
+
+                    <!-- Payment Method Selection -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Chọn phương thức thanh toán</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center p-4 border-2 border-green-300 rounded-lg cursor-pointer hover:bg-green-50 transition" onclick="selectPaymentMethod(this)">
+                                <input type="radio" name="payment-method" value="cod" class="w-5 h-5 text-green-600" checked>
+                                <span class="ml-4">
+                                    <p class="font-semibold text-gray-900">💵 Thanh Toán Khi Nhận Hàng (COD)</p>
+                                    <p class="text-sm text-gray-600">Thanh toán trực tiếp cho người giao hàng</p>
+                                </span>
+                            </label>
+
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition" onclick="selectPaymentMethod(this)">
+                                <input type="radio" name="payment-method" value="bank" class="w-5 h-5 text-green-600">
+                                <span class="ml-4">
+                                    <p class="font-semibold text-gray-900">🏦 Chuyển Khoản Ngân Hàng</p>
+                                    <p class="text-sm text-gray-600">Chuyển tiền trực tiếp vào tài khoản ngân hàng</p>
+                                </span>
+                            </label>
+
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition" onclick="selectPaymentMethod(this)">
+                                <input type="radio" name="payment-method" value="card" class="w-5 h-5 text-green-600">
+                                <span class="ml-4">
+                                    <p class="font-semibold text-gray-900">💳 Thẻ Tín Dụng / Thẻ Ghi Nợ</p>
+                                    <p class="text-sm text-gray-600">Thanh toán bằng thẻ Visa, Mastercard, hoặc các loại thẻ khác</p>
+                                </span>
+                            </label>
+
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition" onclick="selectPaymentMethod(this)">
+                                <input type="radio" name="payment-method" value="wallet" class="w-5 h-5 text-green-600">
+                                <span class="ml-4">
+                                    <p class="font-semibold text-gray-900">📱 Ví Điện Tử (Momo, ZaloPay)</p>
+                                    <p class="text-sm text-gray-600">Thanh toán qua ứng dụng ví điện tử</p>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Bank Transfer Details (Hidden by default) -->
+                    <div id="bank-details" class="hidden mb-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                        <h4 class="font-semibold text-gray-900 mb-3">Thông Tin Chuyển Khoản</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Ngân hàng:</strong> Vietcombank</p>
+                            <p><strong>Tên tài khoản:</strong> SINH VIEN SHOP</p>
+                            <p><strong>Số tài khoản:</strong> 0123456789</p>
+                            <p><strong>Chi nhánh:</strong> Hồ Chí Minh</p>
+                            <p class="text-gray-700 mt-3">Vui lòng ghi rõ "Đơn hàng #" trong nội dung chuyển tiền để chúng tôi có thể xác nhận nhanh chóng.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Details Form (Hidden by default) -->
+                    <div id="card-details" class="hidden mb-8">
+                        <h4 class="font-semibold text-gray-900 mb-4">Thông Tin Thẻ</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Tên Chủ Thẻ</label>
+                                <input type="text" placeholder="Nguyễn Văn A" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Số Thẻ</label>
+                                <input type="text" placeholder="1234 5678 9012 3456" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Hạn Dùng (MM/YY)</label>
+                                    <input type="text" placeholder="12/25" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">CVV</label>
+                                    <input type="text" placeholder="123" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Billing Address -->
+                    <div class="mb-8 border-t pt-8">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">📍 Địa Chỉ Giao Hàng</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Tên Người Nhận</label>
+                                <input type="text" placeholder="Nguyễn Văn A" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Số Điện Thoại</label>
+                                <input type="tel" placeholder="0365690270" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Địa Chỉ</label>
+                                <input type="text" placeholder="Số 15 An Dương Vương, Quận 5, TP.HCM" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms & Conditions -->
+                    <div class="mb-8">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="w-4 h-4 text-green-600 rounded" checked>
+                            <span class="ml-2 text-sm text-gray-700">Tôi đồng ý với <a href="#" class="text-green-600 hover:underline">Điều khoản và Điều kiện</a></span>
+                        </label>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex gap-4">
+                        <a href="muaban.html" class="flex-1 px-6 py-3 border-2 border-gray-300 text-gray-700 font-bold rounded-lg hover:bg-gray-50 transition text-center">
+                            ✕ Hủy
+                        </a>
+                        <button onclick="processPayment()" class="flex-1 btn-gradient text-white py-3 rounded-lg font-bold transition hover:shadow-lg">
+                            ✓ Thanh Toán Ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="animate-fade-in-up">
+                <div class="bg-white rounded-lg shadow-lg p-6 sticky top-24">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">📋 Tóm Tắt Đơn Hàng</h3>
+
+                    <div id="order-items" class="mb-6 max-h-80 overflow-y-auto">
+                        <!-- Items will be populated by JavaScript -->
+                    </div>
+
+                    <div class="border-t pt-4 space-y-2 mb-6">
+                        <div class="flex justify-between text-gray-700">
+                            <span>Tạm tính:</span>
+                            <span id="subtotal">0₫</span>
+                        </div>
+                        <div class="flex justify-between text-gray-700">
+                            <span>Phí vận chuyển:</span>
+                            <span id="shipping">30,000₫</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-lg text-green-600 border-t pt-2">
+                            <span>Tổng cộng:</span>
+                            <span id="total">0₫</span>
+                        </div>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="space-y-3 text-sm text-gray-600">
+                        <p class="flex items-start">
+                            <span class="text-green-600 font-bold mr-2">✓</span>
+                            Bảo mật giao dịch 100%
+                        </p>
+                        <p class="flex items-start">
+                            <span class="text-green-600 font-bold mr-2">✓</span>
+                            Hỗ trợ khách hàng 24/7
+                        </p>
+                        <p class="flex items-start">
+                            <span class="text-green-600 font-bold mr-2">✓</span>
+                            Hoàn tiền 100% nếu không hài lòng
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gradient-to-r from-green-700 to-green-800 mt-12 py-10 border-t-4 border-green-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <p class="text-lg font-semibold drop-shadow">🎉 Cảm ơn bạn đã tin tưởng Shop SINH VIÊN</p>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-green-100 mt-2">
+            <p class="text-sm">📍 Địa chỉ: Số 15 An Dương Vương, Quận 5, TP.HCM</p>
+            <p class="text-sm mt-1">📞 Liên hệ: 0365690270 | ⏰ 8:00 - 21:00</p>
+            <p class="text-xs mt-3 text-green-200">© 2025 Shop SINH VIÊN</p>
+        </div>
+    </footer>
+
+    <script>
+        // Get cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('ecommerce_cart')) || {};
+
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+        };
+
+        // Display order summary
+        function displayOrderSummary() {
+            const itemsContainer = document.getElementById('order-items');
+            const subtotalEl = document.getElementById('subtotal');
+            const totalEl = document.getElementById('total');
+
+            if (Object.keys(cart).length === 0) {
+                itemsContainer.innerHTML = '<p class="text-gray-500 text-center">Giỏ hàng trống</p>';
+                subtotalEl.textContent = '0₫';
+                totalEl.textContent = '0₫';
+                return;
+            }
+
+            let html = '';
+            let subtotal = 0;
+
+            Object.values(cart).forEach(item => {
+                const itemTotal = item.product.price * item.quantity;
+                subtotal += itemTotal;
+                html += `
+                    <div class="flex items-center justify-between pb-3 border-b">
+                        <div>
+                            <p class="font-semibold text-gray-900">${item.product.name}</p>
+                            <p class="text-xs text-gray-600">x${item.quantity}</p>
+                        </div>
+                        <p class="font-bold text-red-600">${formatCurrency(itemTotal)}</p>
+                    </div>
+                `;
+            });
+
+            itemsContainer.innerHTML = html;
+            const shipping = 30000;
+            const total = subtotal + shipping;
+            subtotalEl.textContent = formatCurrency(subtotal);
+            totalEl.textContent = formatCurrency(total);
+        }
+
+        // Select payment method
+        function selectPaymentMethod(label) {
+            document.querySelectorAll('label[onclick]').forEach(l => {
+                l.classList.remove('border-green-300', 'bg-green-50');
+                l.classList.add('border-gray-200');
+            });
+            label.classList.add('border-green-300', 'bg-green-50');
+            label.classList.remove('border-gray-200');
+
+            const method = label.querySelector('input[name="payment-method"]').value;
+            document.getElementById('bank-details').classList.add('hidden');
+            document.getElementById('card-details').classList.add('hidden');
+
+            if (method === 'bank') {
+                document.getElementById('bank-details').classList.remove('hidden');
+            } else if (method === 'card') {
+                document.getElementById('card-details').classList.remove('hidden');
+            }
+        }
+
+        // Process payment
+        function processPayment() {
+            if (Object.keys(cart).length === 0) {
+                alert('Giỏ hàng trống. Vui lòng quay lại và thêm sản phẩm.');
+                window.location.href = 'muaban.html';
+                return;
+            }
+
+            const method = document.querySelector('input[name="payment-method"]:checked').value;
+            const subtotal = Object.values(cart).reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+            const total = subtotal + 30000;
+
+            // Simulate payment processing
+            const btnText = event.target.innerHTML;
+            event.target.disabled = true;
+            event.target.innerHTML = '⏳ Đang xử lý...';
+
+            setTimeout(() => {
+                // Clear cart
+                localStorage.removeItem('ecommerce_cart');
+                
+                // Redirect directly to success page (no alert needed)
+                window.location.href = 'success.html';
+            }, 1500);
+        }
+
+        function getPaymentMethodName(method) {
+            const methods = {
+                'cod': 'Thanh toán khi nhận hàng',
+                'bank': 'Chuyển khoản ngân hàng',
+                'card': 'Thẻ tín dụng/ghi nợ',
+                'wallet': 'Ví điện tử'
+            };
+            return methods[method] || 'Không xác định';
+        }
+
+        // Initialize
+        displayOrderSummary();
+    </script>
+
+</body>
+</html>

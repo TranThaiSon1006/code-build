@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa Hàng Trực Tuyến </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles */
+        body::-webkit-scrollbar { width: 8px; }
+        body::-webkit-scrollbar-track { background: #f1f1f1; }
+        body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        body::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+        }
+        @keyframes slide-down {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease-out; }
+        .animate-pulse-glow { animation: pulse-glow 2s infinite; }
+        .animate-slide-down { animation: slide-down 0.5s ease-out; }
+        
+        /* Product card enhancements */
+        .product-card { 
+            transition: all 0.3s ease;
+            border: 1px solid rgba(34, 197, 94, 0.1);
+        }
+        .product-card:hover { 
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -10px rgba(34, 197, 94, 0.3);
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+        
+        /* Gradient backgrounds */
+        .header-gradient {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3);
+        }
+        
+        /* Badge animation */
+        .badge-animate {
+            animation: bounce 0.6s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* Hero section */
+        .hero-section {
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+            border-bottom: 3px solid rgba(34, 197, 94, 0.2);
+        }
+        
+        /* Rating star effect */
+        .star-rating {
+            color: #fbbf24;
+            text-shadow: 0 0 5px rgba(251, 191, 36, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-green-50 font-sans antialiased text-gray-800">
+
+    <header class="header-gradient shadow-lg sticky top-0 z-10 animate-slide-down">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-white drop-shadow-lg">🛍️ Shop SINH VIÊN</h1>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#" class="text-white hover:text-green-100 transition duration-150 font-medium">Trang Chủ</a>
+                <a href="#" class="text-white hover:text-green-100 transition duration-150 font-medium">Sản Phẩm</a>
+                <a href="#" class="text-white hover:text-green-100 transition duration-150 font-medium">Liên Hệ-0365690270</a>
+                <button onclick="showCartModal()" class="flex items-center text-white hover:text-green-100 relative transition duration-150 hover:scale-110">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-1"><circle cx="8" cy="21" r="1"/><circle cx="17" cy="21" r="1"/><path d="M2.5 2.5h2.43l.8 1.6H21l-1.6 8H6.5l-.71-2.95"/></svg>
+                    Giỏ hàng
+                    <span id="cart-count" class="absolute top-[-5px] right-[-10px] bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center animate-pulse-glow">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class=\"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12\">
+        <!-- Hero Banner -->
+        <div class=\"hero-section rounded-xl p-8 mb-12 animate-fade-in-up\">
+            <div class=\"text-center\">
+                <h2 class=\"text-4xl md:text-5xl font-extrabold text-green-800 mb-3 drop-shadow\">✨ Sản Phẩm Nổi Bật</h2>
+                <p class=\"text-lg text-green-700\">Khám phá những sản phẩm chất lượng cao với giá thành cạnh tranh</p>
+            </div>
+        </div>
+
+        <div id="error-message" class="text-center py-4 px-6 mb-6 bg-blue-100 border-l-4 border-blue-500 rounded-lg text-blue-800 font-semibold animate-fade-in-up">
+            <p>ℹ️ Đây chỉ là sản phẩm DEMO của sinh viên - Được hướng dẫn bởi cô Nguyễn Kim Mỹ Vân</p>
+        </div>
+
+        <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            </div>
+
+        <div id="loading-indicator" class="text-center py-10 text-indigo-600 font-semibold hidden">Đang tải sản phẩm...</div>
+    </main>
+
+    <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto transform transition-all p-6 relative">
+            <button onclick="closeModal('product-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+    
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto transform transition-all p-6 relative">
+            <button onclick="closeModal('cart-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6 border-b pb-2">Giỏ Hàng Của Bạn</h2>
+            <div id="cart-items-container" class="space-y-4">
+                </div>
+            <div id="cart-summary" class="mt-6 pt-4 border-t-2">
+                <div class="flex justify-between font-bold text-xl text-gray-900">
+                    <span>Tổng cộng:</span>
+                    <span id="cart-total">0 ₫</span>
+                </div>
+                <button onclick="showCheckoutModal()" class="mt-6 w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition duration-150 shadow-md">
+                    Tiến hành Thanh toán
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout / Payment Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto transform transition-all p-6 relative">
+            <button onclick="closeModal('checkout-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Thanh toán</h2>
+            <div class="space-y-4">
+                <div class="border rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-800">Tổng đơn hàng</h3>
+                    <p id="checkout-total" class="text-xl font-extrabold text-red-600 mt-2">0 ₫</p>
+                </div>
+
+                <div class="border rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-800">Phương thức thanh toán</h3>
+                    <div class="mt-3 space-y-2">
+                        <label class="flex items-center space-x-3"><input type="radio" name="pay-method" value="cod" checked/> <span>Thanh toán khi nhận hàng (COD)</span></label>
+                        <label class="flex items-center space-x-3"><input type="radio" name="pay-method" value="bank"/> <span>Chuyển khoản ngân hàng</span></label>
+                        <label class="flex items-center space-x-3"><input type="radio" name="pay-method" value="stripe"/> <span>Thanh toán bằng thẻ ngân hàng </span></label>
+                    </div>
+                </div>
+
+                <div class="flex space-x-3">
+                    <button onclick="handlePayment()" class="flex-1 btn-gradient text-white py-3 rounded-lg font-bold transition hover:shadow-lg">✓ Xác nhận và Thanh toán</button>
+                    <button onclick="closeModal('checkout-modal')" class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-lg font-bold hover:bg-gray-300 transition">✕ Hủy</button>
+                </div>
+
+                <p class="text-sm text-gray-500">Ghi chú:Hình thức thanh toán chỉ là giả định.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gradient-to-r from-green-700 to-green-800 mt-12 py-10 border-t-4 border-green-600 animate-slide-down">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+                        <p class="text-lg font-semibold drop-shadow\">🎉 Cảm ơn bạn đã tin tưởng Shop SINH VIÊN</p>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-green-100 mt-2\">
+                        <p class=\"text-sm\">📍 Địa chỉ shop: Số 15 An Dương Vương, Quận 5, TP.Hồ Chí Minh</p>
+                        <p class=\"text-sm mt-1\">📞 Liên hệ: 0365690270 | ⏰ Giờ mở cửa: 8:00 - 21:00</p>
+                        <p class=\"text-xs mt-3 text-green-200\">© 2025 Shop SINH VIÊN</p>
+        </div>
+    </footer>
+
+    <script>
+        // Địa chỉ API Backend (chạy trên localhost:8080)
+        const API_URL = 'http://localhost:8080/api/products';
+        const productListElement = document.getElementById('product-list');
+        const loadingIndicator = document.getElementById('loading-indicator');
+        const modalContent = document.getElementById('modal-content');
+        const cartCountElement = document.getElementById('cart-count');
+        
+        let allProducts = []; 
+        // Lấy giỏ hàng từ Local Storage nếu có, ngược lại là rỗng
+        let cart = JSON.parse(localStorage.getItem('ecommerce_cart')) || {}; 
+
+        // Dữ liệu giả định (ID được tạo ngẫu nhiên nhưng cố định để demo)
+        const mockProducts = [
+            { id: "a43b1c67-d8e7-4f9a-8b0c-9d2a1f0a3c2b", name: "Áo Thun Cotton Cơ Bản", price: 199000, description: "Áo thun 100% cotton, thoáng mát, phom dáng regular fit. Chất liệu mềm mại, không bai nhão sau nhiều lần giặt.", category: "Thời trang Nam", imageUrl: "images/shirt.jpg" },
+            { id: "e6d5f0b1-c4a3-4e7d-9b8f-1c0b2d3e4f5a", name: "Giày Sneaker Trắng Tối Giản", price: 650000, description: "Thiết kế cổ điển, da tổng hợp cao cấp, đế cao su chống trượt. Phù hợp cho mọi hoạt động hàng ngày.", category: "Giày Dép", imageUrl: "images/sneaker.jpg" },
+            { id: "f9h8g7e6-d5c4-b3a2-10f9-8e7d6c5b4a3f", name: "Balo Laptop Chống Nước", price: 420000, description: "Chất liệu polyester chống thấm nước, ngăn chứa laptop 15.6 inch riêng biệt, đệm lưng thoáng khí, khóa kéo YKK bền bỉ.", category: "Phụ kiện", imageUrl: "images/backpack.jpg" },
+            { id: "b2a1c3d4-e5f6-7890-a1b2-c3d4e5f67890", name: "Tai Nghe Không Dây Bluetooth 5.0", price: 890000, description: "Âm thanh HIFI chất lượng cao, thời lượng pin 8 giờ nghe liên tục, hộp sạc nhanh tiện lợi.", category: "Điện tử", imageUrl: "images/headphones.jpg" }
+        ];
+
+        // --- HÀM TIỆN ÍCH ---
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+        };
+
+        const closeModal = (id) => {
+            document.getElementById(id).classList.add('hidden');
+        };
+
+        // --- LOGIC GIỎ HÀNG ---
+        const updateCartLocalStorage = () => {
+            localStorage.setItem('ecommerce_cart', JSON.stringify(cart));
+            updateCartCount();
+        };
+
+        const updateCartCount = () => {
+            const totalQuantity = Object.values(cart).reduce((sum, item) => sum + item.quantity, 0);
+            cartCountElement.textContent = totalQuantity;
+            if (totalQuantity > 0) {
+                cartCountElement.classList.remove('hidden');
+            } else {
+                cartCountElement.classList.add('hidden');
+            }
+        };
+
+        const addToCart = (productId) => {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            if (cart[productId]) {
+                cart[productId].quantity += 1;
+            } else {
+                cart[productId] = { product: product, quantity: 1 };
+            }
+            updateCartLocalStorage();
+            alert(`"${product.name}" đã được thêm vào giỏ hàng!`); 
+        };
+
+        const updateCartItemQuantity = (productId, newQuantity) => {
+            newQuantity = parseInt(newQuantity);
+            if (newQuantity <= 0 || isNaN(newQuantity)) {
+                delete cart[productId];
+            } else {
+                cart[productId].quantity = newQuantity;
+            }
+            updateCartLocalStorage();
+            renderCartItems(); 
+        };
+
+        const renderCartItems = () => {
+            const container = document.getElementById('cart-items-container');
+            const totalElement = document.getElementById('cart-total');
+            const items = Object.values(cart);
+
+            if (items.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500">Giỏ hàng trống.</p>';
+                totalElement.textContent = formatCurrency(0);
+                return;
+            }
+
+            let totalPrice = 0;
+            let html = '';
+
+            items.forEach(item => {
+                const itemTotal = item.product.price * item.quantity;
+                totalPrice += itemTotal;
+
+                html += `
+                    <div class="flex items-center space-x-4 border-b pb-4">
+                        <img src="${item.product.imageUrl}" class="w-16 h-16 object-cover rounded-md" onerror="this.onerror=null;this.src='https://placehold.co/100x100/e5e7eb/374151?text=SP'">
+                        <div class="flex-1">
+                            <p class="font-semibold text-gray-800">${item.product.name}</p>
+                            <p class="text-sm text-red-500">${formatCurrency(item.product.price)} x ${item.quantity}</p>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <p class="font-bold text-lg">${formatCurrency(itemTotal)}</p>
+                            <input type="number" value="${item.quantity}" min="1" 
+                                onchange="updateCartItemQuantity('${item.product.id}', this.value)"
+                                class="w-16 border border-gray-300 p-1 text-center rounded-lg text-sm mt-2"/>
+                            <button onclick="updateCartItemQuantity('${item.product.id}', 0)" class="text-xs text-red-400 hover:text-red-600 mt-1">Xóa</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            totalElement.textContent = formatCurrency(totalPrice);
+        };
+
+        const showCartModal = () => {
+            renderCartItems();
+            document.getElementById('cart-modal').classList.remove('hidden');
+        };
+
+        // --- LOGIC TẢI DỮ LIỆU ---
+        const createProductCard = (product) => {
+            return `
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transition duration-300 ease-in-out cursor-pointer animate-fade-in-up hover:shadow-2xl">
+                    <div class="relative overflow-hidden">
+                        <img src="${product.imageUrl}" alt="${product.name}" class="w-full h-48 object-cover object-center transition-transform duration-500 hover:scale-110" onerror="this.onerror=null;this.src='https://placehold.co/400x300/e5e7eb/374151?text=Khong+Anh'">
+                        <div class="absolute top-2 right-2 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold animate-bounce">HOT</div>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs font-semibold text-green-600 uppercase bg-green-100 px-2 py-1 rounded-full">${product.category}</span>
+                        <h3 class="mt-2 text-lg font-bold text-gray-900 truncate">${product.name}</h3>
+                        <p class="mt-2 text-xl font-extrabold text-red-600">${formatCurrency(product.price)}</p>
+                        <button onclick="addToCart('${product.id}')" class="mt-3 w-full btn-gradient text-white py-2 rounded-lg font-semibold transition duration-150 flex items-center justify-center hover:shadow-lg">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mr-2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                            🛒 Thêm vào Giỏ
+                        </button>
+                        <button onclick="showProductDetail('${product.id}')" class="mt-2 w-full border-2 border-green-600 text-green-600 py-1 rounded-lg hover:bg-green-50 transition duration-150 text-sm font-semibold">
+                            📋 Xem chi tiết
+                        </button>
+                    </div>
+                </div>
+            `;
+        };
+
+        const renderModalContent = (product) => {
+            modalContent.innerHTML = `
+                <div class="md:flex md:space-x-8">
+                    <div class="md:w-1/2">
+                        <img src="${product.imageUrl}" alt="${product.name}" class="w-full h-96 object-cover rounded-lg shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/600x600/e5e7eb/374151?text=Khong+Anh'">
+                    </div>
+                    <div class="md:w-1/2 mt-6 md:mt-0">
+                        <span class="text-sm font-semibold text-indigo-600 uppercase">${product.category}</span>
+                        <h2 class="text-3xl font-extrabold text-gray-900 mt-2">${product.name}</h2>
+                        <p class="text-4xl font-extrabold text-red-600 my-4">${formatCurrency(product.price)}</p>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6">Mô tả sản phẩm</h3>
+                        <p class="text-gray-600 mt-2 leading-relaxed">${product.description}</p>
+                        <div class="mt-8">
+                            <button onclick="addToCart('${product.id}')" class="w-full bg-indigo-600 text-white py-3 rounded-xl font-bold hover:bg-indigo-700 transition duration-150 shadow-md flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                                Thêm vào Giỏ hàng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('product-modal').classList.remove('hidden');
+        };
+
+        const showProductDetail = async (id) => {
+            const product = allProducts.find(p => p.id === id); 
+            if (product) {
+                // Chuyển hướng sang trang chi tiết tương ứng
+                if (id === "a43b1c67-d8e7-4f9a-8b0c-9d2a1f0a3c2b") {
+                    window.location.href = 'shirt-detail.html';
+                } else if (id === "e6d5f0b1-c4a3-4e7d-9b8f-1c0b2d3e4f5a") {
+                    window.location.href = 'sneaker-detail.html';
+                } else if (id === "f9h8g7e6-d5c4-b3a2-10f9-8e7d6c5b4a3f") {
+                    window.location.href = 'backpack-detail.html';
+                } else if (id === "b2a1c3d4-e5f6-7890-a1b2-c3d4e5f67890") {
+                    window.location.href = 'headphones-detail.html';
+                } else {
+                    renderModalContent(product);
+                }
+            } else {
+                console.error('Không tìm thấy sản phẩm với ID:', id);
+            }
+        };
+
+        const fetchProducts = async () => {
+            loadingIndicator.classList.remove('hidden');
+            await new Promise(resolve => setTimeout(resolve, 500)); 
+            loadingIndicator.classList.add('hidden');
+            return mockProducts;
+        };
+
+        const initApp = async () => {
+            allProducts = await fetchProducts();
+            productListElement.innerHTML = allProducts.map(createProductCard).join('');
+            updateCartCount();
+            
+            // Kiểm tra nếu từ trang chi tiết bấm "Mua Ngay"
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('checkout') === 'true') {
+                setTimeout(() => {
+                    showCheckoutModal();
+                }, 500);
+                // Xóa parameter khỏi URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', initApp);
+        
+        // --- THANH TOÁN (PAYMENT) ---
+        const calculateCartTotal = () => {
+            return Object.values(cart).reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+        };
+
+        const showCheckoutModal = () => {
+            const total = calculateCartTotal();
+            document.getElementById('checkout-total').textContent = formatCurrency(total);
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        };
+
+        const handlePayment = async () => {
+            const total = calculateCartTotal();
+            if (total === 0) {
+                alert('Giỏ hàng trống. Vui lòng thêm sản phẩm trước khi thanh toán.');
+                return;
+            }
+
+            const methodEl = document.querySelector('input[name="pay-method"]:checked');
+            const method = methodEl ? methodEl.value : 'cod';
+
+            // Redirect to payment page
+            window.location.href = 'payment.html';
+        };
+    </script>
+</body>
+</html>

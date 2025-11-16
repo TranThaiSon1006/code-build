@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Áo Thun Cotton Cơ Bản - Chi Tiết Sản Phẩm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeInUp { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        @keyframes pulse-glow { 
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); } 
+            50% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); } 
+        }
+        @keyframes slide-down { 
+            from { opacity: 0; transform: translateY(-10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        @keyframes bounce { 
+            0%, 100% { transform: translateY(0); } 
+            50% { transform: translateY(-5px); } 
+        }
+        
+        body::-webkit-scrollbar { width: 8px; }
+        body::-webkit-scrollbar-track { background: #f1f1f1; }
+        body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        body::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease-out; }
+        .animate-slide-down { animation: slide-down 0.5s ease-out; }
+        .animate-pulse-glow { animation: pulse-glow 2s infinite; }
+        .animate-bounce { animation: bounce 0.6s ease-in-out infinite; }
+        
+        .header-gradient { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
+        .btn-gradient { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); transition: all 0.3s ease; }
+        .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3); }
+        .product-image { transition: transform 0.5s ease; }
+        .product-image:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-green-50 font-sans antialiased text-gray-800">
+
+    <header class="header-gradient shadow-lg sticky top-0 z-10 animate-slide-down">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="muaban.html" class="text-3xl font-bold text-white hover:text-green-100 drop-shadow-lg transition duration-150">🛍️ Shop SINH VIÊN</a>
+            <nav class="hidden md:flex space-x-6">
+                <a href="muaban.html" class="text-white hover:text-green-100 transition duration-150 font-medium">← Quay Lại</a>
+                <button onclick="addToCart()" class="flex items-center text-white hover:text-green-100 relative transition duration-150 hover:scale-110">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-1"><circle cx="8" cy="21" r="1"/><circle cx="17" cy="21" r="1"/><path d="M2.5 2.5h2.43l.8 1.6H21l-1.6 8H6.5l-.71-2.95"/></svg>
+                    Giỏ hàng
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Hình ảnh sản phẩm -->
+            <div class="flex items-center justify-center animate-fade-in-up">
+                <img src="images/shirt.jpg" alt="Áo Thun Cotton Cơ Bản" class="w-full h-auto rounded-lg shadow-2xl object-cover max-h-96 product-image">
+            </div>
+
+            <!-- Thông tin sản phẩm -->
+            <div class="flex flex-col justify-center">
+                <span class="text-sm font-semibold text-green-600 uppercase">Thời trang Nam</span>
+                <h1 class="text-4xl font-extrabold text-gray-900 mt-2">Áo Thun Cotton Cơ Bản</h1>
+                
+                <div class="mt-4">
+                    <p class="text-5xl font-extrabold text-red-600">199.000 ₫</p>
+                    <p class="text-sm text-gray-500 mt-2">Giá đã bao gồm thuế</p>
+                </div>
+
+                <div class="mt-6 flex items-center space-x-4">
+                    <div class="flex items-center border border-gray-300 rounded-lg">
+                        <button onclick="decreaseQty()" class="px-4 py-2 text-gray-600 hover:bg-gray-100">−</button>
+                        <input type="number" id="quantity" value="1" min="1" class="w-16 text-center border-l border-r border-gray-300 py-2" readonly>
+                        <button onclick="increaseQty()" class="px-4 py-2 text-gray-600 hover:bg-gray-100">+</button>
+                    </div>
+                </div>
+
+                <button onclick="addToCart()" class="mt-8 w-full btn-gradient text-white py-4 rounded-lg font-bold text-lg transition duration-150 shadow-md flex items-center justify-center hover:shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                    🛒 Thêm Vào Giỏ Hàng
+                </button>
+
+                <button onclick="buyNow()" class="mt-4 w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-lg font-bold transition duration-150 hover:shadow-lg hover:-translate-y-1">
+                    ⚡ Mua Ngay
+                </button>
+            </div>
+        </div>
+
+        <!-- Mô tả chi tiết -->
+        <div class="mt-16 bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-3xl font-extrabold text-gray-900 mb-6">Mô Tả Chi Tiết Sản Phẩm</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Thông Tin Chung</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Áo thun cotton cơ bản là sản phẩm không thể thiếu trong tủ quần áo của mọi người. 
+                        Được làm từ 100% cotton cao cấp, áo thun này mang lại cảm giác thoáng mát, mềm mại 
+                        và vô cùng thoải mái khi mặc cả ngày dài.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Đặc Điểm Nổi Bật</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li><strong>Chất liệu:</strong> 100% cotton tự nhiên, không pha lẫn tổng hợp</li>
+                        <li><strong>Độ bền:</strong> Không bai nhão sau nhiều lần giặt, đặc biệt khi sử dụng đúng cách</li>
+                        <li><strong>Phom dáng:</strong> Regular fit, vừa vặn với phần lớn vóc người</li>
+                        <li><strong>Thấm hút mồ hôi:</strong> Cotton tự nhiên giúp thấm hút mồ hôi tốt</li>
+                        <li><strong>Thân thiện với da:</strong> Không gây kích ứng, thích hợp cho da nhạy cảm</li>
+                        <li><strong>Dễ giặt giũ:</strong> Có thể giặt bằng máy, giặt tay không vấn đề gì</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Hướng Dẫn Sử Dụng & Bảo Quản</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Giặt với nước ấm hoặc nước lạnh (nước nóng có thể làm phai màu)</li>
+                        <li>Giặt ngược mặt để bảo vệ màu sắc tự nhiên</li>
+                        <li>Tránh giặt với quần áo có màu đỏ hoặc tím đậm lần đầu</li>
+                        <li>Phơi nơi thoáng mát, tránh nắng trực tiếp</li>
+                        <li>Không sử dụng nước tẩy mạnh</li>
+                        <li>Ủi ở nhiệt độ trung bình (150-160°C)</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Kích Cỡ & Fit</h3>
+                    <table class="w-full border border-gray-300 text-center">
+                        <thead class="bg-green-100">
+                            <tr>
+                                <th class="border border-gray-300 px-4 py-2">Size</th>
+                                <th class="border border-gray-300 px-4 py-2">XS</th>
+                                <th class="border border-gray-300 px-4 py-2">S</th>
+                                <th class="border border-gray-300 px-4 py-2">M</th>
+                                <th class="border border-gray-300 px-4 py-2">L</th>
+                                <th class="border border-gray-300 px-4 py-2">XL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border border-gray-300 px-4 py-2 font-bold">Chiều rộng (cm)</td>
+                                <td class="border border-gray-300 px-4 py-2">42</td>
+                                <td class="border border-gray-300 px-4 py-2">46</td>
+                                <td class="border border-gray-300 px-4 py-2">50</td>
+                                <td class="border border-gray-300 px-4 py-2">54</td>
+                                <td class="border border-gray-300 px-4 py-2">58</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-300 px-4 py-2 font-bold">Chiều dài (cm)</td>
+                                <td class="border border-gray-300 px-4 py-2">66</td>
+                                <td class="border border-gray-300 px-4 py-2">68</td>
+                                <td class="border border-gray-300 px-4 py-2">70</td>
+                                <td class="border border-gray-300 px-4 py-2">72</td>
+                                <td class="border border-gray-300 px-4 py-2">74</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Đánh Giá Khách Hàng</h3>
+                    <div class="space-y-4">
+                        <div class="border-b pb-4">
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">★★★★★</span>
+                                <span class="ml-2 font-bold">Chất lượng tốt, giá hợp lý</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">"Áo rất mềm, mặc thoải mái. Sau 10 lần giặt vẫn như mới. Rất hài lòng!" - Nguyễn Văn A</p>
+                        </div>
+                        <div class="border-b pb-4">
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">★★★★☆</span>
+                                <span class="ml-2 font-bold">Đẹp, màu sắc ổn định</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">"Mua 3 chiếc, tất cả đều tốt. Khuyên mọi người." - Trần Thị B</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sản phẩm liên quan -->
+        <div class="mt-16">
+            <h2 class="text-3xl font-extrabold text-gray-900 mb-8">Sản Phẩm Liên Quan</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
+                    <img src="images/sneaker.jpg" alt="Giày Sneaker" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <p class="text-sm font-semibold text-green-600">Giày Dép</p>
+                        <h3 class="font-bold text-gray-800 mt-1">Giày Sneaker Trắng Tối Giản</h3>
+                        <p class="text-red-600 font-bold mt-2">650.000 ₫</p>
+                        <button onclick="window.location='sneaker-detail.html'" class="mt-3 w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition text-sm">Xem Chi Tiết</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
+                    <img src="images/backpack.jpg" alt="Balo" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <p class="text-sm font-semibold text-green-600">Phụ Kiện</p>
+                        <h3 class="font-bold text-gray-800 mt-1">Balo Laptop Chống Nước</h3>
+                        <p class="text-red-600 font-bold mt-2">420.000 ₫</p>
+                        <button onclick="window.location='backpack-detail.html'" class="mt-3 w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition text-sm">Xem Chi Tiết</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
+                    <img src="images/headphones.jpg" alt="Tai Nghe" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <p class="text-sm font-semibold text-green-600">Điện Tử</p>
+                        <h3 class="font-bold text-gray-800 mt-1">Tai Nghe Không Dây Bluetooth 5.0</h3>
+                        <p class="text-red-600 font-bold mt-2">890.000 ₫</p>
+                        <button onclick="window.location='headphones-detail.html'" class="mt-3 w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition text-sm">Xem Chi Tiết</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-green-700 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-200">
+            <p>&copy; 2025 Shop SINH VIÊN. </p>
+        </div>
+    </footer>
+
+    <script>
+        const productId = "a43b1c67-d8e7-4f9a-8b0c-9d2a1f0a3c2b";
+        const product = {
+            id: productId,
+            name: "Áo Thun Cotton Cơ Bản",
+            price: 199000,
+            category: "Thời trang Nam"
+        };
+
+        let cart = JSON.parse(localStorage.getItem('ecommerce_cart')) || {};
+
+        const increaseQty = () => {
+            const qty = document.getElementById('quantity');
+            qty.value = parseInt(qty.value) + 1;
+        };
+
+        const decreaseQty = () => {
+            const qty = document.getElementById('quantity');
+            if (parseInt(qty.value) > 1) {
+                qty.value = parseInt(qty.value) - 1;
+            }
+        };
+
+        const addToCart = () => {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            
+            if (cart[productId]) {
+                cart[productId].quantity += quantity;
+            } else {
+                cart[productId] = { product: product, quantity: quantity };
+            }
+            
+            localStorage.setItem('ecommerce_cart', JSON.stringify(cart));
+            alert(`Đã thêm ${quantity} ${product.name} vào giỏ hàng!`);
+            document.getElementById('quantity').value = 1;
+        };
+
+        const buyNow = () => {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            
+            if (cart[productId]) {
+                cart[productId].quantity += quantity;
+            } else {
+                cart[productId] = { product: product, quantity: quantity };
+            }
+            
+            localStorage.setItem('ecommerce_cart', JSON.stringify(cart));
+            window.location.href = 'payment.html';
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giày Sneaker Trắng Tối Giản - Chi Tiết Sản Phẩm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body::-webkit-scrollbar { width: 8px; }
+        body::-webkit-scrollbar-track { background: #f1f1f1; }
+        body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        body::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        @keyframes fadeInUp { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        @keyframes slide-down { 
+            from { opacity: 0; transform: translateY(-10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        @keyframes bounce { 
+            0%, 100% { transform: translateY(0); } 
+            50% { transform: translateY(-5px); } 
+        }
+        
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease-out; }
+        .animate-slide-down { animation: slide-down 0.5s ease-out; }
+        .animate-bounce { animation: bounce 0.6s ease-in-out infinite; }
+        
+        .header-gradient { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
+        .btn-gradient { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); transition: all 0.3s ease; }
+        .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3); }
+        .product-image { transition: transform 0.5s ease; }
+        .product-image:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-green-50 font-sans antialiased text-gray-800">
+
+    <header class="header-gradient shadow-lg sticky top-0 z-10 animate-slide-down">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <a href="muaban.html" class="text-3xl font-bold text-white hover:text-green-100 drop-shadow-lg transition duration-150">🛍️ Shop SINH VIÊN</a>
+            <nav class="hidden md:flex space-x-6">
+                <a href="muaban.html" class="text-white hover:text-green-100 transition duration-150 font-medium">← Quay Lại</a>
+                <button onclick="addToCart()" class="flex items-center text-white hover:text-green-100 relative hover:scale-110">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-1"><circle cx="8" cy="21" r="1"/><circle cx="17" cy="21" r="1"/><path d="M2.5 2.5h2.43l.8 1.6H21l-1.6 8H6.5l-.71-2.95"/></svg>
+                    Giỏ hàng
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Hình ảnh sản phẩm -->
+            <div class="flex items-center justify-center animate-fade-in-up">
+                <img src="images/sneaker.jpg" alt="Giày Sneaker Trắng Tối Giản" class="w-full h-auto rounded-lg shadow-2xl object-cover max-h-96 product-image">
+            </div>
+
+            <!-- Thông tin sản phẩm -->
+            <div class="flex flex-col justify-center">
+                <span class="text-sm font-semibold text-green-600 uppercase">Giày Dép</span>
+                <h1 class="text-4xl font-extrabold text-gray-900 mt-2">Giày Sneaker Trắng Tối Giản</h1>
+                
+                <div class="mt-4">
+                    <p class="text-5xl font-extrabold text-red-600">650.000 ₫</p>
+                    <p class="text-sm text-gray-500 mt-2">Giá đã bao gồm thuế</p>
+                </div>
+
+                <div class="mt-6">
+                    <p class="text-sm font-semibold text-gray-700 mb-3">Chọn Size:</p>
+                    <div class="flex space-x-3 flex-wrap">
+                        <button class="px-4 py-2 border-2 border-green-600 text-green-600 rounded-lg font-bold hover:bg-green-600 hover:text-white transition" onclick="selectSize(this, '36')">36</button>
+                        <button class="px-4 py-2 border-2 border-gray-300 text-gray-700 rounded-lg font-bold hover:border-green-600 transition" onclick="selectSize(this, '37')">37</button>
+                        <button class="px-4 py-2 border-2 border-gray-300 text-gray-700 rounded-lg font-bold hover:border-green-600 transition" onclick="selectSize(this, '38')">38</button>
+                        <button class="px-4 py-2 border-2 border-gray-300 text-gray-700 rounded-lg font-bold hover:border-green-600 transition" onclick="selectSize(this, '39')">39</button>
+                        <button class="px-4 py-2 border-2 border-gray-300 text-gray-700 rounded-lg font-bold hover:border-green-600 transition" onclick="selectSize(this, '40')">40</button>
+                        <button class="px-4 py-2 border-2 border-gray-300 text-gray-700 rounded-lg font-bold hover:border-green-600 transition" onclick="selectSize(this, '41')">41</button>
+                        <button class="px-4 py-2 border-2 border-gray-300 text-gray-700 rounded-lg font-bold hover:border-green-600 transition" onclick="selectSize(this, '42')">42</button>
+                        <button class="px-4 py-2 border-2 border-gray-300 text-gray-700 rounded-lg font-bold hover:border-green-600 transition" onclick="selectSize(this, '43')">43</button>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex items-center space-x-4">
+                    <div class="flex items-center border border-gray-300 rounded-lg">
+                        <button onclick="decreaseQty()" class="px-4 py-2 text-gray-600 hover:bg-gray-100">−</button>
+                        <input type="number" id="quantity" value="1" min="1" class="w-16 text-center border-l border-r border-gray-300 py-2" readonly>
+                        <button onclick="increaseQty()" class="px-4 py-2 text-gray-600 hover:bg-gray-100">+</button>
+                    </div>
+                </div>
+
+                <button onclick="addToCart()" class="mt-8 w-full btn-gradient text-white py-4 rounded-lg font-bold text-lg transition duration-150 shadow-md flex items-center justify-center hover:shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                    🛒 Thêm Vào Giỏ Hàng
+                </button>
+
+                <button onclick="buyNow()" class="mt-4 w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-lg font-bold transition duration-150 hover:shadow-lg hover:-translate-y-1">
+                    ⚡ Mua Ngay
+                </button>
+            </div>
+        </div>
+
+        <!-- Mô tả chi tiết -->
+        <div class="mt-16 bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-3xl font-extrabold text-gray-900 mb-6">Mô Tả Chi Tiết Sản Phẩm</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Thông Tin Chung</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Giày Sneaker Trắng Tối Giản là một lựa chọn hoàn hảo cho những ai yêu thích phong cách minimalist. 
+                        Với thiết kế cổ điển đơn giản, đôi giày này phù hợp với mọi bộ trang phục từ casual đến bán-formal.
+                        Chất liệu da tổng hợp cao cấp đảm bảo độ bền lâu dài, trong khi đế cao su chống trượt cung cấp an toàn và thoải mái.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Đặc Điểm Nổi Bật</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li><strong>Chất liệu:</strong> Da tổng hợp cao cấp, khó trầy xước</li>
+                        <li><strong>Thiết kế:</strong> Minimalist, đơn giản nhưng sang trọng</li>
+                        <li><strong>Đế giày:</strong> Cao su tự nhiên, chống trượt hiệu quả</li>
+                        <li><strong>Độ thoải mái:</strong> Lót giày được đệm mềm, thích hợp đi cả ngày</li>
+                        <li><strong>Màu sắc:</strong> Trắng tối giản, dễ kết hợp với mọi trang phục</li>
+                        <li><strong>Độ bền:</strong> Có thể sử dụng lâu dài với bảo quản tốt</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Hướng Dẫn Sử Dụng & Bảo Quản</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Lau sạch giày bằng khăn ẩm sau mỗi lần sử dụng</li>
+                        <li>Tránh để giày ở nơi có nhiệt độ cao hoặc ánh nắng trực tiếp lâu dài</li>
+                        <li>Sử dụng bột tẩy trắng nhẹ để loại bỏ các vết bẩn trên da trắng</li>
+                        <li>Không ngâm giày trong nước nóng</li>
+                        <li>Sử dụng cream bảo dưỡng da định kỳ để giữ da mềm mại</li>
+                        <li>Lưu trữ giày ở nơi thoáng khí, tránh ẩm mưa</li>
+                        <li>Thay dây giày nếu dây bị rách hoặc mòn</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Bảng Size & Cách Đo</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3">Bảng Kích Cỡ (cm)</h4>
+                            <table class="w-full border border-gray-300 text-center text-sm">
+                                <thead class="bg-green-100">
+                                    <tr>
+                                        <th class="border border-gray-300 px-3 py-2">Size</th>
+                                        <th class="border border-gray-300 px-3 py-2">Chiều dài</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border border-gray-300 px-3 py-2">36</td>
+                                        <td class="border border-gray-300 px-3 py-2">22.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 px-3 py-2">37</td>
+                                        <td class="border border-gray-300 px-3 py-2">22.5</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 px-3 py-2">38</td>
+                                        <td class="border border-gray-300 px-3 py-2">23.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 px-3 py-2">39</td>
+                                        <td class="border border-gray-300 px-3 py-2">23.5</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 px-3 py-2">40</td>
+                                        <td class="border border-gray-300 px-3 py-2">24.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 px-3 py-2">41</td>
+                                        <td class="border border-gray-300 px-3 py-2">24.5</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 px-3 py-2">42</td>
+                                        <td class="border border-gray-300 px-3 py-2">25.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 px-3 py-2">43</td>
+                                        <td class="border border-gray-300 px-3 py-2">25.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <p class="text-gray-600 mb-4">
+                                <strong>Cách đo kích cỡ giày:</strong>
+                            </p>
+                            <ol class="list-decimal list-inside space-y-2 text-gray-600 text-sm">
+                                <li>Dùng thước đo từ gót chân đến ngón chân dài nhất</li>
+                                <li>Nên đo vào buổi chiều khi chân phồng hơn</li>
+                                <li>Để giữa 1-1.5cm khoảng trống ở ngón chân</li>
+                                <li>Nếu độ dài 2 chân khác nhau, chọn size lớn hơn</li>
+                                <li>Mang tất khi đo để có kích cỡ chính xác</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Đánh Giá Khách Hàng</h3>
+                    <div class="space-y-4">
+                        <div class="border-b pb-4">
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">★★★★★</span>
+                                <span class="ml-2 font-bold">Rất thoải mái, thiết kế đẹp</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">"Mua giày này 2 tháng rồi, đi mỗi ngày vẫn rất thoải mái. Màu trắng rất sạch và dễ phối đồ." - Phạm Văn C</p>
+                        </div>
+                        <div class="border-b pb-4">
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">★★★★★</span>
+                                <span class="ml-2 font-bold">Chất lượng premium, giá cạnh tranh</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">"Giày rất chắc chắn, đế bền, không nhanh mòn. Mặn mà so với giày khác cùng giá tiền." - Lê Thị D</p>
+                        </div>
+                        <div class="border-b pb-4">
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">★★★★☆</span>
+                                <span class="ml-2 font-bold">Tốt, nhưng chân rộng nên chọn size lớn hơn</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">"Giày đẹp và thoải mái, nhưng nếu chân bạn rộng nên order size lớn hơn 1 size." - Hoàng Văn E</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Chính Sách Đổi Trả</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        - <strong>Đổi size:</strong> Miễn phí nếu đổi trong 7 ngày (giày chưa sử dụng)<br>
+                        - <strong>Trả lại:</strong> Có thể trả lại trong 14 ngày nếu không hài lòng<br>
+                        - <strong>Bảo hành:</strong> 1 năm cho các lỗi về chất lượng
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sản phẩm liên quan -->
+        <div class="mt-16">
+            <h2 class="text-3xl font-extrabold text-gray-900 mb-8">Sản Phẩm Liên Quan</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
+                    <img src="images/shirt.jpg" alt="Áo Thun" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <p class="text-sm font-semibold text-green-600">Thời trang Nam</p>
+                        <h3 class="font-bold text-gray-800 mt-1">Áo Thun Cotton Cơ Bản</h3>
+                        <p class="text-red-600 font-bold mt-2">199.000 ₫</p>
+                        <button onclick="window.location='shirt-detail.html'" class="mt-3 w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition text-sm">Xem Chi Tiết</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
+                    <img src="images/backpack.jpg" alt="Balo" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <p class="text-sm font-semibold text-green-600">Phụ Kiện</p>
+                        <h3 class="font-bold text-gray-800 mt-1">Balo Laptop Chống Nước</h3>
+                        <p class="text-red-600 font-bold mt-2">420.000 ₫</p>
+                        <button onclick="window.location='backpack-detail.html'" class="mt-3 w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition text-sm">Xem Chi Tiết</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
+                    <img src="images/headphones.jpg" alt="Tai Nghe" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <p class="text-sm font-semibold text-green-600">Điện Tử</p>
+                        <h3 class="font-bold text-gray-800 mt-1">Tai Nghe Không Dây Bluetooth 5.0</h3>
+                        <p class="text-red-600 font-bold mt-2">890.000 ₫</p>
+                        <button onclick="window.location='headphones-detail.html'" class="mt-3 w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition text-sm">Xem Chi Tiết</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-green-700 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-200">
+            <p>&copy; 2025 Shop SINH VIÊN. </p>
+        </div>
+    </footer>
+
+    <script>
+        const productId = "e6d5f0b1-c4a3-4e7d-9b8f-1c0b2d3e4f5a";
+        const product = {
+            id: productId,
+            name: "Giày Sneaker Trắng Tối Giản",
+            price: 650000,
+            category: "Giày Dép"
+        };
+
+        let cart = JSON.parse(localStorage.getItem('ecommerce_cart')) || {};
+        let selectedSize = "36";
+
+        const selectSize = (btn, size) => {
+            document.querySelectorAll('button[onclick*="selectSize"]').forEach(b => {
+                b.classList.remove('border-green-600', 'text-green-600', 'bg-green-600', 'text-white', 'border-2');
+                b.classList.add('border-gray-300', 'text-gray-700', 'border-2');
+            });
+            btn.classList.remove('border-gray-300', 'text-gray-700');
+            btn.classList.add('border-green-600', 'text-green-600', 'bg-green-600', 'text-white');
+            selectedSize = size;
+        };
+
+        const increaseQty = () => {
+            const qty = document.getElementById('quantity');
+            qty.value = parseInt(qty.value) + 1;
+        };
+
+        const decreaseQty = () => {
+            const qty = document.getElementById('quantity');
+            if (parseInt(qty.value) > 1) {
+                qty.value = parseInt(qty.value) - 1;
+            }
+        };
+
+        const addToCart = () => {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            
+            if (cart[productId]) {
+                cart[productId].quantity += quantity;
+            } else {
+                cart[productId] = { product: product, quantity: quantity };
+            }
+            
+            localStorage.setItem('ecommerce_cart', JSON.stringify(cart));
+            alert(`Đã thêm ${quantity} ${product.name} (Size ${selectedSize}) vào giỏ hàng!`);
+            document.getElementById('quantity').value = 1;
+        };
+
+        const buyNow = () => {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            
+            if (cart[productId]) {
+                cart[productId].quantity += quantity;
+            } else {
+                cart[productId] = { product: product, quantity: quantity };
+            }
+            
+            localStorage.setItem('ecommerce_cart', JSON.stringify(cart));
+            window.location.href = 'payment.html';
+        };
+    </script>
+</body>
+</html>
